@@ -1,0 +1,9 @@
+{
+  "name": "REELVEX",
+  "short_name": "REELVEX",
+  "description": "Download authorized videos in MP4 format.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080611",
+  "theme_color": "#080611"
+}

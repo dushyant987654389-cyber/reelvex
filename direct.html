@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090914">
+<title>REELVEX MP4 Downloader</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:25px 18px;background:#090914;color:white;font-family:Arial;text-align:center}
+h1{margin-top:45px;font-size:34px}
+h1 span{color:#b38aff}
+p{color:#aaa;line-height:1.7}
+.card{margin:35px auto;padding:22px 16px;max-width:480px;background:#171525;border:1px solid #403657;border-radius:20px}
+input{width:100%;padding:17px 12px;box-sizing:border-box;background:#090914;color:white;border:1px solid #51436c;border-radius:12px;font-size:14px}
+button{width:100%;padding:17px;margin-top:15px;border:0;border-radius:12px;background:linear-gradient(100deg,#7c3aed,#db2777);color:white;font-size:16px;font-weight:bold}
+#status{font-size:13px;color:#c4b5fd;margin-top:18px}
+a{color:#c4b5fd}
+</style>
+</head>
+<body>
+<h1>REEL<span>VEX</span></h1>
+<p>Direct MP4 Video Downloader</p>
+<div class="card">
+<h2>Paste MP4 Link</h2>
+<input id="url" type="url" placeholder="https://example.com/video.mp4">
+<button onclick="downloadVideo()">Download MP4 →</button>
+<p id="status">Paste a direct MP4 video URL.</p>
+</div>
+<script>
+function downloadVideo(){
+ const value=document.getElementById("url").value.trim();
+ const status=document.getElementById("status");
+ try{
+  const u=new URL(value);
+  if(u.protocol!=="https:" || !u.pathname.toLowerCase().endsWith(".mp4")){
+   status.textContent="Please enter a valid HTTPS direct MP4 link.";
+   return;
+  }
+  status.textContent="Opening video. If it plays, use your browser menu to download it.";
+  window.open(u.href,"_blank","noopener");
+ }catch(e){
+  status.textContent="Please enter a valid video URL.";
+ }
+}
+</script>
+</body>
+</html>
+
