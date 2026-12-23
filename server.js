@@ -42,7 +42,7 @@ app.get("/download", async (req, res) => {
   } catch (error) {
     if (!res.headersSent) res.status(500).send("Download failed: " + error.message);
   }
-});
+});app.get('/', (req, res) => { res.sendFile(path.join(__dirname, 'index.html')); })
 
 app.use(express.static(path.join(__dirname, "public")));
 
